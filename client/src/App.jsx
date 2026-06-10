@@ -1,6 +1,10 @@
-import AppRoutes from "./routes/AppRoutes";
+import { useLocation } from 'react-router-dom';
+import AppRoutes from './routes/AppRoutes';
+
 function App() {
-  return <AppRoutes />;
+  const location = useLocation();
+
+  return <AppRoutes key={location.pathname} />;
 }
 
 export default App;

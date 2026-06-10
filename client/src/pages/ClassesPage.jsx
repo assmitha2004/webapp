@@ -80,8 +80,8 @@ const ClassesPage = () => {
     const fetchCountries = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:5000/api/country"
-        );
+  `${import.meta.env.VITE_API_URL}/api/country`
+);
 
         setCountries(data);
 
