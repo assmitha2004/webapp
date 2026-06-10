@@ -76,29 +76,34 @@ const ClassesPage = () => {
   const pricingRef = useRef(null);
   const curriculumRef = useRef(null);
 
-  useEffect(() => {
-    const fetchCountries = async () => {
-      try {
-        const { data } = await axios.get(
-  `${import.meta.env.VITE_API_URL}/api/country`
-);
+ useEffect(() => {
+  const fetchCountries = async () => {
+    try {
+      const { data } = await axios.get(
+        `${import.meta.env.VITE_API_URL}/api/country`
+      );
 
-        setCountries(data);
+      const countryArray = Array.isArray(data)
+        ? data
+        : data.countries || [];
 
-        if (data.length > 0) {
-          setSelectedCountry(data[0].name);
-        }
-      } catch (error) {
-        console.log(error);
+      setCountries(countryArray);
+
+      if (countryArray.length > 0) {
+        setSelectedCountry(countryArray[0].name);
       }
-    };
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-    fetchCountries();
-  }, []);
+  fetchCountries();
+}, []);
 
-  const selectedCountryData = countries.find(
-    (c) => c.name === selectedCountry
-  );
+const selectedCountryData = Array.isArray(countries)
+  ? countries.find((c) => c.name === selectedCountry)
+  : null;
+
 const scrollToPlans = () => {
   pricingRef.current?.scrollIntoView({
     behavior: "smooth",
